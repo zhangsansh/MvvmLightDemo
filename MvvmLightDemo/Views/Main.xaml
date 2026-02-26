@@ -1,0 +1,105 @@
+﻿<Window
+    x:Class="MvvmLightDemo.Views.Main"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:local="clr-namespace:MvvmLightDemo.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="{Binding Title}"
+    Width="800"
+    Height="450"
+    DataContext="{Binding Source={StaticResource Locator}, Path=Main}"
+    WindowState="Maximized"
+    mc:Ignorable="d">
+
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Unloaded">
+            <i:InvokeCommandAction Command="{Binding UnloadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.ColumnSpan="2" Background="#1F1F1F">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <TextBlock
+                Margin="10,0"
+                VerticalAlignment="Center"
+                FontSize="20"
+                FontWeight="Bold"
+                Foreground="White"
+                Text="MvvmLight博客系统" />
+            <WrapPanel
+                Grid.Column="1"
+                Margin="10,0"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center">
+                <TextBlock
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Foreground="White"
+                    Text="当前用户：" />
+                <TextBlock
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="{Binding Account}" />
+                <Button
+                    Width="80"
+                    Height="30"
+                    Margin="10,0,0,0"
+                    Background="#1F1F1F"
+                    BorderBrush="#1F1F1F"
+                    Command="{Binding LogoutCommand}"
+                    Content="注销"
+                    Foreground="White"
+                    IsDefault="True" />
+            </WrapPanel>
+        </Grid>
+
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="0"
+            Background="#1F1F1F"
+            Orientation="Vertical">
+            <Button
+                Height="40"
+                Background="#1F1F1F"
+                BorderBrush="#1F1F1F"
+                Command="{Binding OpenPageCommand}"
+                CommandParameter="UserList"
+                Foreground="White">
+                用户管理
+            </Button>
+            <Button
+                Height="40"
+                Background="#1F1F1F"
+                BorderBrush="#1F1F1F"
+                Command="{Binding OpenPageCommand}"
+                CommandParameter="BlogList"
+                Foreground="White" >
+                博客管理
+            </Button>
+        </StackPanel>
+
+        <!--  内容控件：充当一个容器，可把其他的UserControl放进来。类似于<Frame Source="路径"/>  -->
+        <ContentControl
+            Grid.Row="1"
+            Grid.Column="1"
+            Margin="10,0"
+            Content="{Binding Page}" />
+    </Grid>
+</Window>

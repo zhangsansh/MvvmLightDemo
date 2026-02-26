@@ -1,0 +1,191 @@
+﻿<Window
+    x:Class="MvvmLightDemo.Views.Windows.BlogAddEdit"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="clr-namespace:MvvmLightDemo.UserControls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:MvvmLightDemo.Views.Windows"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:MvvmLightDemo.ViewModel.Windows"
+    Title="{Binding WindowTitle}"
+    Width="800"
+    Height="550"
+    d:DataContext="{d:DesignInstance Type=vm:BlogAddEditViewModel}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <WrapPanel Margin="0,10">
+            <Label VerticalContentAlignment="Center" Content="标题：" />
+            <TextBox
+                Width="450"
+                Height="30"
+                Padding="10,0"
+                VerticalContentAlignment="Center"
+                Text="{Binding Blog.BlogTitle}" />
+        </WrapPanel>
+
+        <WrapPanel Margin="0,10">
+            <Label Content="内容：" />
+            <Grid>
+                <!--  设置工具栏样式  -->
+                <Grid.Resources>
+                    <Style x:Key="formatTextStyle" TargetType="{x:Type Button}">
+                        <Setter Property="FontFamily" Value="Palatino Linotype" />
+                        <Setter Property="Width" Value="30" />
+                        <Setter Property="FontSize" Value="14" />
+                        <Setter Property="CommandTarget" Value="{Binding ElementName=mainRTB}" />
+                    </Style>
+
+                    <Style x:Key="formatImageStyle" TargetType="{x:Type Button}">
+                        <Setter Property="Width" Value="30" />
+                        <Setter Property="CommandTarget" Value="{Binding ElementName=mainRTB}" />
+                    </Style>
+                </Grid.Resources>
+
+                <DockPanel Name="mainPanel">
+                    <!--  This tool bar contains all the editing buttons.  -->
+                    <ToolBar
+                        Name="mainToolBar"
+                        Height="30"
+                        DockPanel.Dock="Top">
+
+                        <Button
+                            Command="ApplicationCommands.Cut"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="剪切">
+                            <Image Source="/Images/EditCut.png" />
+                        </Button>
+                        <Button
+                            Command="ApplicationCommands.Copy"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="复制">
+                            <Image Source="/Images/EditCopy.png" />
+                        </Button>
+                        <Button
+                            Command="ApplicationCommands.Paste"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="粘贴">
+                            <Image Source="/Images/EditPaste.png" />
+                        </Button>
+                        <Button
+                            Command="ApplicationCommands.Undo"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="撤销">
+                            <Image Source="/Images/EditUndo.png" />
+                        </Button>
+                        <Button
+                            Command="ApplicationCommands.Redo"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="重做">
+                            <Image Source="/Images/EditRedo.png" />
+                        </Button>
+
+                        <Button
+                            Command="EditingCommands.ToggleBold"
+                            Style="{StaticResource formatTextStyle}"
+                            ToolTip="加粗">
+                            <TextBlock FontWeight="Bold">B</TextBlock>
+                        </Button>
+                        <Button
+                            Command="EditingCommands.ToggleItalic"
+                            Style="{StaticResource formatTextStyle}"
+                            ToolTip="倾斜">
+                            <TextBlock FontStyle="Italic" FontWeight="Bold">I</TextBlock>
+                        </Button>
+                        <Button
+                            Command="EditingCommands.ToggleUnderline"
+                            Style="{StaticResource formatTextStyle}"
+                            ToolTip="下划线">
+                            <TextBlock FontWeight="Bold" TextDecorations="Underline">U</TextBlock>
+                        </Button>
+                        <Button
+                            Command="EditingCommands.IncreaseFontSize"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="增大字号">
+                            <Image Source="/Images/CharacterGrowFont.png" />
+                        </Button>
+                        <Button
+                            Command="EditingCommands.DecreaseFontSize"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="减小字号">
+                            <Image Source="/Images/CharacterShrinkFont.png" />
+                        </Button>
+
+                        <Button
+                            Command="EditingCommands.ToggleBullets"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="项目符号">
+                            <Image Source="/Images/ListBullets.png" />
+                        </Button>
+                        <Button
+                            Command="EditingCommands.ToggleNumbering"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="编号">
+                            <Image Source="/Images/ListNumbering.png" />
+                        </Button>
+                        <Button
+                            Command="EditingCommands.AlignLeft"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="左对齐">
+                            <Image Source="/Images/ParagraphLeftJustify.png" />
+                        </Button>
+                        <Button
+                            Command="EditingCommands.AlignCenter"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="居中对齐">
+                            <Image Source="/Images/ParagraphCenterJustify.png" />
+                        </Button>
+                        <Button
+                            Command="EditingCommands.AlignRight"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="右对齐">
+                            <Image Source="/Images/ParagraphRightJustify.png" />
+                        </Button>
+                        <Button
+                            Command="EditingCommands.AlignJustify"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="两端对齐">
+                            <Image Source="/Images/ParagraphFullJustify.png" />
+                        </Button>
+                        <Button
+                            Command="EditingCommands.IncreaseIndentation"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="增加缩进">
+                            <Image Source="/Images/ParagraphIncreaseIndentation.png" />
+                        </Button>
+                        <Button
+                            Command="EditingCommands.DecreaseIndentation"
+                            Style="{StaticResource formatImageStyle}"
+                            ToolTip="减少缩进">
+                            <Image Source="/Images/ParagraphDecreaseIndentation.png" />
+                        </Button>
+
+                    </ToolBar>
+
+                    <!--
+                        By default pressing tab moves focus to the next control. Setting AcceptsTab to true allows the
+                        RichTextBox to accept tab characters.
+                    -->
+
+                    <!--<RichTextBox Document="{Binding Document}"/>-->
+
+                    <c:BindableRichTextBox
+                        x:Name="mainRTB"
+                        Width="600"
+                        Height="350"
+                        Padding="5"
+                        AcceptsTab="True"
+                        Document="{Binding Document, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </DockPanel>
+            </Grid>
+        </WrapPanel>
+
+        <WrapPanel Margin="0,10" HorizontalAlignment="Center">
+            <Button
+                Width="100"
+                Height="30"
+                Command="{Binding SaveCommand}"
+                Content="{Binding ButtonText}" />
+        </WrapPanel>
+    </StackPanel>
+</Window>
